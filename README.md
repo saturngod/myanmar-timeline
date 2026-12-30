@@ -5,3 +5,5 @@ It's only for personal reference. Data from the wikipedia. For the first step, t
 ![](screenshot.png)
 
 index.html file for easier to read.
+
+order.html shows the same history on a map, with a time slider and playback.

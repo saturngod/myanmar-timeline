@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myanmar History Timeline</title>
+    <style>
+        :root {
+            --color-primary: #505050;
+            --color-secondary: #ffffff;
+            --color-border: #8c8c8c;
+            --color-light-border: #ebebeb;
+            --color-light-background: #f6f6f6;
+            --font-small: 0.9em;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .table-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 2px solid var(--color-border);
+            width: 100%;
+            max-width: 100%;
+            table-layout: auto;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+            font-size: var(--font-small);
+            border: 1px solid var(--color-light-border);
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        th:first-child,
+        td:first-child {
+            background-color: var(--color-secondary);
+            position: sticky;
+            left: 0;
+            z-index: 99;
+            text-align: left;
+        }
+
+        th:first-child {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            z-index: 100;
+        }
+
+        /* A column runs from its year to the next one, so the year sits on its left edge */
+        th {
+            text-align: left;
+        }
+
+        td.event-cell {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        td:first-child a {
+            color: inherit;
+        }
+
+        .dates {
+            display: block;
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .group-row td,
+        .group-row td:first-child {
+            background-color: #dcdcdc;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .intro {
+            margin: 0;
+            padding: 10px 10px 0;
+            font-size: var(--font-small);
+            line-height: 1.5;
+        }
+
+        .key {
+            display: inline-block;
+            width: 28px;
+            height: 12px;
+            vertical-align: middle;
+        }
+
+        tr:nth-of-type(even) {
+            background-color: var(--color-light-background);
+        }
+
+        .event-bar {
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: var(--font-small);
+        }
+
+        .c1 {
+            background-color: #264653;
+        }
+
+        .c2 {
+            background-color: #2a9d8f;
+        }
+
+        .c3 {
+            background-color: #e9c46a;
+            color: #333;
+        }
+
+        .c4 {
+            background-color: #f4a261;
+            color: #333;
+        }
+
+        .c5 {
+            background-color: #e76f51;
+        }
+
+        /* Periods under another power's rule */
+        .subject {
+            background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.15) 0 5px, transparent 5px 12px);
+        }
+
+        @media (max-width: 768px) {
+
+            th,
+            td {
+                font-size: 0.75em;
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <p class="intro">
+        <span class="key c2 subject"></span> striped bars: the state was under another power's rule.
+        Column widths are not to scale. Hover over a bar for details; names link to the source article.
+    </p>
+    <section class="table-container">
+        <table aria-label="Myanmar History Timeline">
+            <thead></thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <script>
+        const PRESENT = Infinity;
+        const WIKI = 'https://en.wikipedia.org/wiki/';
+
+        // Years are numbers (BCE is negative); the columns are generated from them.
+        // Each period is [start, end, label?, subject?]; subject = under another power's rule.
+        // circa marks approximate or traditional dates.
+        const groups = [
+            {
+                name: 'Early states',
+                events: [
+                    { name: 'Pyu city-states', wiki: 'Pyu_city-states', circa: true, periods: [[-200, 1050]], note: 'Includes Beikthano, Halin, Sri Ksetra and Tagaung.' },
+                    { name: 'Dhanyawadi (Arakan)', wiki: 'Dhanyawadi', circa: true, periods: [[300, 370]], note: 'Legend gives a far earlier founding; most archaeological evidence points to the 4th-6th centuries.' },
+                    { name: 'Waithali (Arakan)', wiki: 'Waithali_kingdom', circa: true, periods: [[370, 818]] },
+                    { name: 'Lemro period (Arakan)', wiki: 'History_of_Rakhine#Le-Mro', circa: true, periods: [[818, 1406]], note: 'Successive capitals on the Lemro river, ending with Launggyet. Ava invaded in 1404-1406.' },
+                    { name: 'Mon kingdom of Thaton', wiki: 'Thaton_kingdom', circa: true, periods: [[825, 1057]], note: 'Tradition claims a much older founding. The conquest by Pagan in 1057 is also traditional and debated.' },
+                    { name: 'Early Pagan Kingdom', wiki: 'Early_Pagan_Kingdom', periods: [[849, 1044]], note: 'The founding date is traditional.' },
+                    { name: 'Pagan Kingdom', wiki: 'Pagan_Kingdom', periods: [[1044, 1297]], note: 'From the accession of Anawrahta to the Myinsaing takeover.' }
+                ]
+            },
+            {
+                name: 'Shan states',
+                events: [
+                    { name: 'Shan States (overall)', wiki: 'Shan_States', circa: true, periods: [[1215, 1557], [1557, 1959, '', true]], note: 'Conquered by Bayinnaung, mostly in 1557; later under Burmese, then British, overlordship. The saophas gave up their powers in 1959.' },
+                    { name: 'Möng Kawng (Mogaung)', wiki: 'Möng_Kawng', circa: true, periods: [[1215, 1557], [1557, 1796, '', true]], note: '1215 comes from Tai chronicles; Chinese records first mention it in 1295. It regained independence at times before the 1796 annexation.' },
+                    { name: 'Möng Mit (Momeik)', wiki: 'Momeik', circa: true, periods: [[1238, 1557], [1557, 1959, '', true]] },
+                    { name: 'Kengtung', wiki: 'Kengtung_State', circa: true, periods: [[1243, 1562], [1562, 1959, '', true]] },
+                    { name: 'Möng Mao (Luchuan)', wiki: 'Möng_Mao', circa: true, periods: [[1276, 1444]], note: 'Began as a district under the Mongol Yuan dynasty. Expanded under Si Kefa from about 1335 and destroyed Sagaing and Pinya in 1364, which led to the founding of Ava. Invaded Ava in 1393 but was defeated. Broken up by the Ming in the Luchuan-Pingmian campaigns.' },
+                    { name: 'Möng Yang (Mohnyin)', wiki: 'Möng_Yang', circa: true, periods: [[1295, 1557], [1557, 1760, '', true]], note: 'Separated from Möng Mao in 1399. Its ruler Sawlon led the conquest of Ava in 1527 and put his son Thohanbwa on the throne. Chinese history says Burma defeated its ruler in 1604 and installed its own chief; other sources put the end of native rule in the 18th century.' },
+                    { name: 'Hsipaw (Onbaung)', wiki: 'Hsipaw_State', circa: true, periods: [[1300, 1557], [1557, 1959, '', true]], note: 'Traditionally dated to the 13th century. Its saopha Hkonmaing became king of Ava after Thohanbwa was killed.' },
+                    { name: 'Möng Nai', wiki: 'Möng_Nai', circa: true, periods: [[1318, 1557], [1557, 1959, '', true]] },
+                    { name: 'Yawnghwe (Nyaungshwe)', wiki: 'Yawnghwe', circa: true, periods: [[1359, 1557], [1557, 1959, '', true]] },
+                    { name: 'Hsenwi (Theinni)', wiki: 'Hsenwi_State', circa: true, periods: [[1289, 1558], [1558, 1888, '', true]], note: 'Chinese history records a Yuan district here (Mubang) from 1289. Later under Möng Mao, and recognised by the Ming as separate after 1399; tradition claims a 7th-century origin. Split into North and South Hsenwi in 1888.' },
+                    { name: 'Confederation of Shan States', wiki: 'Shan_States#Confederation_of_Shan_States', periods: [[1527, 1555]], note: 'Period of rule over Ava. Led by Möng Yang, with Möng Kawng, Bhamo, Möng Mit and Kale; Chinese history also names Hsenwi; Hsipaw, Yawnghwe and Möng Nai joined later.' },
+                    { name: 'Wuntho', wiki: 'Wuntho', circa: true, periods: [[1555, 1892, '', true]], note: 'Founding date unknown; shown from its mention in 1555. Annexed by the British in 1892.' }
+                ]
+            },
+            {
+                name: 'Warring kingdoms',
+                events: [
+                    { name: 'Hanthawaddy Kingdom', wiki: 'Hanthawaddy_kingdom', periods: [[1287, 1539], [1550, 1552]], note: 'Pegu fell to Toungoo in 1538-39 and Martaban in 1541; briefly revived in 1550-1552.' },
+                    { name: 'Myinsaing Kingdom', wiki: 'Myinsaing_Kingdom', periods: [[1297, 1313]] },
+                    { name: 'Pinya Kingdom', wiki: 'Pinya_kingdom', periods: [[1313, 1365]], note: 'Sacked by Möng Mao in 1364.' },
+                    { name: 'Sagaing Kingdom', wiki: 'Sagaing_kingdom', periods: [[1315, 1365]], note: 'Sacked by Möng Mao in 1364.' },
+                    { name: 'Ava (Innwa) Kingdom', wiki: 'Kingdom_of_Ava', periods: [[1365, 1527], [1527, 1555, 'Shan rule', true]], note: 'Taken in 1527 by the Confederation of Shan States led by Möng Yang; conquered by Toungoo in 1555.' },
+                    { name: 'Mrauk U Kingdom (Arakan)', wiki: 'Kingdom_of_Mrauk_U', periods: [[1430, 1785]] },
+                    { name: 'Prome Kingdom', wiki: 'Prome_kingdom', periods: [[1482, 1542]] }
+                ]
+            },
+            {
+                name: 'Toungoo and Konbaung',
+                events: [
+                    { name: 'First Toungoo Empire', wiki: 'First_Toungoo_Empire', periods: [[1510, 1599]] },
+                    { name: 'Restored Toungoo (Nyaungyan)', wiki: 'Toungoo_dynasty', periods: [[1599, 1752]] },
+                    { name: 'Portuguese Syriam', wiki: 'Filipe_de_Brito_e_Nicote', periods: [[1603, 1613]], note: 'Filipe de Brito governed Syriam for Arakan from 1599 and declared independence in 1603.' },
+                    { name: 'Restored Hanthawaddy', wiki: 'Restored_Hanthawaddy_Kingdom', periods: [[1740, 1757]] },
+                    { name: 'Konbaung Dynasty', wiki: 'Konbaung_dynasty', periods: [[1752, 1885]] }
+                ]
+            },
+            {
+                name: 'Colonial era',
+                events: [
+                    { name: 'British colonial rule', wiki: 'British_rule_in_Burma', periods: [[1824, 1942], [1945, 1948]], note: 'Began with the First Anglo-Burmese War; Upper Burma was annexed on 1 January 1886.' },
+                    { name: 'Karenni States', wiki: 'Karenni_States', periods: [[1875, 1892], [1892, 1959, '', true]], note: 'Independence recognised by an 1875 Anglo-Burmese treaty; local tradition places it in the 18th century. Tributary to British Burma from 1892. The rulers abdicated in 1959.' },
+                    { name: 'Japanese occupation', wiki: 'Japanese_occupation_of_Burma', periods: [[1942, 1945]] },
+                    { name: 'State of Burma', wiki: 'State_of_Burma', periods: [[1943, 1945, '', true]], note: 'Japanese puppet state led by Ba Maw.' }
+                ]
+            },
+            {
+                name: 'Since independence',
+                events: [
+                    { name: 'Union of Burma', wiki: 'Union_of_Burma', periods: [[1948, 1962]] },
+                    { name: 'Socialist Republic', wiki: 'Socialist_Republic_of_the_Union_of_Burma', periods: [[1962, 1988]], note: 'From the 1962 coup; the name was adopted under the 1974 constitution.' },
+                    { name: 'Military government (SLORC/SPDC)', wiki: 'Tatmadaw_Government_(1988–2011)', periods: [[1988, 2011]] },
+                    { name: 'Republic of the Union of Myanmar (partly civilian rule)', wiki: 'History_of_Myanmar', periods: [[2011, 2021]] },
+                    { name: 'State Administration Council', wiki: 'State_Administration_Council', periods: [[2021, 2025]], note: 'Formed after the coup of 1 February 2021; dissolved 31 July 2025.' },
+                    { name: 'National Unity Government (parallel)', wiki: 'National_Unity_Government_of_Myanmar', periods: [[2021, PRESENT]], note: 'Formed in April 2021 in opposition to the military government; not internationally recognised.' },
+                    { name: 'State Security and Peace Commission', wiki: 'State_Security_and_Peace_Commission', periods: [[2025, 2026]], note: '31 July 2025 to 10 April 2026.' },
+                    { name: 'Presidency of Min Aung Hlaing', wiki: 'Min_Aung_Hlaing', periods: [[2026, PRESENT]], note: 'Sworn in on 10 April 2026 after the 2025-26 general election.' }
+                ]
+            }
+        ];
+
+        const allPeriods = groups.flatMap(group => group.events).flatMap(event => event.periods);
+        const years = [...new Set(allPeriods.flatMap(([start, end]) => [start, end]))]
+            .filter(Number.isFinite)
+            .sort((a, b) => a - b);
+
+        function formatYear(year) {
+            if (year === PRESENT) return 'Present';
+            if (year < 0) return `${-year} BCE`;
+            return year < 1000 ? `${year} CE` : String(year);
+        }
+
+        function columnOf(year) {
+            return year === PRESENT ? years.length : years.indexOf(year);
+        }
+
+        function addCell(row, span = 1, tag = 'td') {
+            const cell = document.createElement(tag);
+            cell.colSpan = span;
+            row.appendChild(cell);
+            return cell;
+        }
+
+        function addHeader() {
+            const row = document.querySelector('thead').insertRow();
+            addCell(row, 1, 'th').textContent = 'Name';
+            years.forEach((year, i) => {
+                const isLast = i === years.length - 1;
+                addCell(row, 1, 'th').textContent = formatYear(year) + (isLast ? ' – Present' : '');
+            });
+        }
+
+        function addGroupRow(name) {
+            const row = document.querySelector('tbody').insertRow();
+            row.className = 'group-row';
+            addCell(row).textContent = name;
+            addCell(row, years.length);
+        }
+
+        function addEventRow({ name, wiki, periods, note = '', circa = false }, className) {
+            const row = document.querySelector('tbody').insertRow();
+            const prefix = circa ? 'c. ' : '';
+            const range = (start, end) => `${prefix}${formatYear(start)} – ${formatYear(end)}`;
+
+            const nameCell = addCell(row);
+            const link = document.createElement('a');
+            link.href = WIKI + wiki;
+            link.textContent = name;
+            const dates = document.createElement('span');
+            dates.className = 'dates';
+            // Adjoining periods read as one range; a gap starts a new one
+            const ranges = [];
+            for (const [start, end] of periods) {
+                const last = ranges[ranges.length - 1];
+                if (last && last[1] === start) last[1] = end;
+                else ranges.push([start, end]);
+            }
+            dates.textContent = ranges.map(([start, end]) => range(start, end)).join(', ');
+            nameCell.append(link, dates);
+
+            let column = 0;
+            for (const [start, end, label, subject] of periods) {
+                const from = columnOf(start), to = columnOf(end);
+                for (; column < from; column++) addCell(row);
+
+                const cell = addCell(row, to - from);
+                cell.className = 'event-cell';
+                const bar = document.createElement('div');
+                bar.className = `event-bar ${className}${subject ? ' subject' : ''}`;
+                const length = end - start;
+                const duration = end === PRESENT ? 'Ongoing' : `${prefix}${length} ${length === 1 ? 'year' : 'years'}`;
+                bar.textContent = label ? `${label}, ${duration}` : duration;
+                bar.title = `${name}: ${range(start, end)}${subject ? " (under another power's rule)" : ''}${note ? '\n' + note : ''}`;
+                cell.appendChild(bar);
+                column = to;
+            }
+            for (; column < years.length; column++) addCell(row);
+        }
+
+        addHeader();
+        let colour = 0;
+        for (const group of groups) {
+            addGroupRow(group.name);
+            group.events.forEach(event => addEventRow(event, `c${colour++ % 5 + 1}`));
+        }
+    </script>
+</body>
+
+</html>
